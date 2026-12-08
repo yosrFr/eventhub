@@ -1,0 +1,11 @@
+<span
+  class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+  [ngClass]="{
+    'bg-teal-light text-teal-dark': status() === 'Publié',
+    'bg-amber-light text-[#8a5a12]': status() === 'Brouillon',
+    'bg-coral-light text-coral-dark': status() === 'Annulé',
+  }"
+>
+  <span class="size-1.5 rounded-full bg-current"></span>
+  {{ status() }}
+</span>
