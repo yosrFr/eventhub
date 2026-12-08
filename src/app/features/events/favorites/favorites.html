@@ -1,0 +1,22 @@
+<h1 class="font-display text-3xl font-semibold tracking-tight">Mes favoris</h1>
+<p class="mt-1 mb-8 text-ink-soft">Les événements que vous suivez de près.</p>
+
+<section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  @for (event of favoriteEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [favorite]="true"
+      [showActions]="false"
+      (favoriteToggle)="favorites.toggle($event)"
+    />
+  } @empty {
+    <div class="col-span-full rounded-2xl border border-dashed border-line py-16 text-center">
+      <mat-icon class="!size-10 !text-4xl text-coral">favorite</mat-icon>
+      <p class="mt-2 font-display text-xl">Pas encore de favoris</p>
+      <p class="mt-1 text-sm text-ink-soft">
+        Cliquez sur le cœur d'un événement pour le retrouver ici.
+      </p>
+      <a mat-flat-button routerLink="/events" class="mt-6">Parcourir les événements</a>
+    </div>
+  }
+</section>
