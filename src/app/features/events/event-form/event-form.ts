@@ -16,14 +16,14 @@ import {
   EventCategory,
   EventItem,
   EventStatus,
-} from '../../../core/models/event.model';
-import { EventService } from '../../../core/services/event.service';
-import { NotificationService } from '../../../core/services/notification.service';
+} from '@core/models/event.model';
+import { EventService } from '@core/services/event.service';
+import { NotificationService } from '@core/services/notification.service';
 import {
   futureDateValidator,
   noWhitespaceValidator,
   timeRangeValidator,
-} from '../../../shared/validators/custom-validators';
+} from '@shared/validators/custom-validators';
 
 /**
  * Formulaire de création / modification d'un événement (Reactive Forms).

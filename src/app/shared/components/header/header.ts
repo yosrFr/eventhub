@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { FavoritesService } from '../../../core/services/favorites.service';
+import { FavoritesService } from '@core/services/favorites.service';
 
 @Component({
   selector: 'app-header',

@@ -6,10 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
-import {
-  MAX_SEATS_PER_RESERVATION,
-  ReservationRequest,
-} from '../../../core/models/reservation.model';
+import { MAX_SEATS_PER_RESERVATION, ReservationRequest } from '@core/models/reservation.model';
 
 /**
  * Formulaire de réservation : version "Template-driven" (ngModel / ngForm).

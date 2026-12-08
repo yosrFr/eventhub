@@ -3,8 +3,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
-import { EventService } from '../../../core/services/event.service';
-import { FavoritesService } from '../../../core/services/favorites.service';
+import { EventService } from '@core/services/event.service';
+import { FavoritesService } from '@core/services/favorites.service';
 import { EventCard } from '../event-card/event-card';
 
 /**

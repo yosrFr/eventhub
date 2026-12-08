@@ -1,7 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 
-import { EventStatus } from '../../../core/models/event.model';
+import { EventStatus } from '@core/models/event.model';
 
 /** Badge réutilisable pour le statut d'un événement. */
 @Component({

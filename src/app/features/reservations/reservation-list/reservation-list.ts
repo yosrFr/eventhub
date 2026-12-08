@@ -2,7 +2,7 @@ import { SlicePipe } from '@angular/common';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 
-import { Reservation } from '../../../core/models/reservation.model';
+import { Reservation } from '@core/models/reservation.model';
 import { ReservationItem } from '../reservation-item/reservation-item';
 
 const PREVIEW_SIZE = 5;

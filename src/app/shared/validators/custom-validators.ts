@@ -1,6 +1,5 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-
-import { todayIso } from '../../core/models/event.model';
+import { todayIso } from '@core/utils/date.utils';
 
 /** Refuse un texte composé uniquement d'espaces ("   "). */
 export function noWhitespaceValidator(control: AbstractControl): ValidationErrors | null {
