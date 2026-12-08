@@ -42,3 +42,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+db.backup.json
+node_modules/
+dist/
+.angular/
