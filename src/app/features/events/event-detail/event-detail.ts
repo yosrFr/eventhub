@@ -7,18 +7,18 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, forkJoin, map, switchMap, tap } from 'rxjs';
 
-import { EventItem } from '../../../core/models/event.model';
-import { Reservation, ReservationRequest } from '../../../core/models/reservation.model';
-import { EventService } from '../../../core/services/event.service';
-import { FavoritesService } from '../../../core/services/favorites.service';
-import { NotificationService } from '../../../core/services/notification.service';
-import { ReservationService } from '../../../core/services/reservation.service';
-import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
-import { CountdownPipe } from '../../../shared/pipes/countdown.pipe';
-import { ReservationForm } from '../../reservations/reservation-form/reservation-form';
-import { ReservationList } from '../../reservations/reservation-list/reservation-list';
+import { EventItem } from '@core/models/event.model';
+import { Reservation, ReservationRequest } from '@core/models/reservation.model';
+import { EventService } from '@core/services/event.service';
+import { FavoritesService } from '@core/services/favorites.service';
+import { NotificationService } from '@core/services/notification.service';
+import { ReservationService } from '@core/services/reservation.service';
+import { StatusBadge } from '@shared/components/status-badge/status-badge';
+import { CountdownPipe } from '@shared/pipes/countdown.pipe';
+import { ReservationForm } from '@features/reservations/reservation-form/reservation-form';
+import { ReservationList } from '@features/reservations/reservation-list/reservation-list';
 import { CATEGORY_STYLE } from '../category-style';
-import { isPast, seatsLeft } from '../../../core/utils/event.utils';
+import { fillRate, isPast, revenue, seatsLeft } from '@core/utils/event.utils';
 
 @Component({
   selector: 'app-event-detail',
@@ -61,11 +61,11 @@ export class EventDetail {
   });
   protected readonly fillRate = computed(() => {
     const event = this.event();
-    return event && event.capacity > 0 ? event.bookedSeats / event.capacity : 0;
+    return event ? fillRate(event) : 0;
   });
   protected readonly revenue = computed(() => {
     const event = this.event();
-    return event ? event.bookedSeats * event.price : 0;
+    return event ? revenue(event) : 0;
   });
   protected readonly isPast = computed(() => {
     const event = this.event();

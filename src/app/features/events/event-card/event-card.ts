@@ -5,14 +5,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 
-import { EventItem } from '../../../core/models/event.model';
-import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
-import { HighlightDirective } from '../../../shared/directives/highlight.directive';
-import { SoldOutDirective } from '../../../shared/directives/sold-out.directive';
-import { CountdownPipe } from '../../../shared/pipes/countdown.pipe';
-import { TruncatePipe } from '../../../shared/pipes/truncate.pipe';
+import { EventItem } from '@core/models/event.model';
 import { CATEGORY_STYLE } from '../category-style';
-import { isPast, seatsLeft } from '../../../core/utils/event.utils';
+import { fillRate, isPast, seatsLeft } from '@core/utils/event.utils';
+import { StatusBadge } from '@shared/components/status-badge/status-badge';
+import { HighlightDirective } from '@shared/directives/highlight.directive';
+import { SoldOutDirective } from '@shared/directives/sold-out.directive';
+import { CountdownPipe } from '@shared/pipes/countdown.pipe';
+import { TruncatePipe } from '@shared/pipes/truncate.pipe';
 
 /**
  * Carte d'un événement (composant "présentation").
@@ -32,7 +32,6 @@ import { isPast, seatsLeft } from '../../../core/utils/event.utils';
     MatIconModule,
     MatTooltipModule,
     StatusBadge,
-    HighlightDirective,
     SoldOutDirective,
     CountdownPipe,
     TruncatePipe,
@@ -52,16 +51,13 @@ export class EventCard {
   protected readonly seatsLeft = computed(() => seatsLeft(this.event()));
   protected readonly isPast = computed(() => isPast(this.event()));
 
-  protected readonly fillRate = computed(() => {
-    const { bookedSeats, capacity } = this.event();
-    return capacity > 0 ? bookedSeats / capacity : 0;
-  });
+  protected readonly fillRate = computed(() => fillRate(this.event()));
 
   // Couleur de la barre : vert tant qu'il reste de la place, puis orange, puis rouge
   protected readonly barColor = computed(() => {
     const rate = this.fillRate();
-    if (rate < 0.6) return '#2a8c82';
-    if (rate < 0.9) return '#e8a13a';
-    return '#d9483b';
+    if (rate < 0.6) return 'var(--color-teal)';
+    if (rate < 0.9) return 'var(--color-amber)';
+    return 'var(--color-coral)';
   });
 }

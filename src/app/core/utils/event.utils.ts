@@ -9,3 +9,12 @@ export function seatsLeft(event: EventItem): number {
 export function isPast(event: EventItem): boolean {
   return event.date < todayIso();
 }
+
+// Taux de remplissage entre 0 et 1 (0 si la capacité est nulle, pour éviter une division par zéro)
+export function fillRate(event: EventItem): number {
+  return event.capacity > 0 ? event.bookedSeats / event.capacity : 0;
+}
+
+export function revenue(event: EventItem): number {
+  return event.bookedSeats * event.price;
+}

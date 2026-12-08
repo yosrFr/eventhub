@@ -8,12 +8,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 
-import { EventItem } from '../../../core/models/event.model';
-import { EventService } from '../../../core/services/event.service';
-import { FavoritesService } from '../../../core/services/favorites.service';
-import { NotificationService } from '../../../core/services/notification.service';
+import { EventItem } from '@core/models/event.model';
+import { EventService } from '@core/services/event.service';
+import { FavoritesService } from '@core/services/favorites.service';
+import { NotificationService } from '@core/services/notification.service';
 import { EventCard } from '../event-card/event-card';
-import { isPast } from '../../../core/utils/event.utils';
+import { isPast, revenue } from '@core/utils/event.utils';
 
 const ALL = 'Toutes';
 
@@ -68,7 +68,7 @@ export class EventList implements OnInit {
   );
 
   protected readonly totalRevenue = computed(() =>
-    this.eventService.events().reduce((sum, e) => sum + e.bookedSeats * e.price, 0),
+    this.eventService.events().reduce((sum, e) => sum + revenue(e), 0),
   );
 
   ngOnInit(): void {
