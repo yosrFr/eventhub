@@ -2,10 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, tap } from 'rxjs';
 
-import { API_URL } from '../api.config';
+import { environment } from '@env/environment';
+import { handleHttpError } from '../utils/http-error';
 import { EventItem } from '../models/event.model';
 import { isPast } from '../utils/event.utils';
-import { handleHttpError } from './http-error';
 
 /**
  * Service central des événements.
@@ -15,7 +15,7 @@ import { handleHttpError } from './http-error';
 @Injectable({ providedIn: 'root' })
 export class EventService {
   private readonly http = inject(HttpClient);
-  private readonly url = `${API_URL}/events`;
+  private readonly url = `${environment.apiUrl}/events`;
 
   // L'état est privé : les composants le lisent mais ne le modifient pas directement
   private readonly _events = signal<EventItem[]>([]);

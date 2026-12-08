@@ -2,14 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError } from 'rxjs';
 
-import { API_URL } from '../api.config';
+import { environment } from '@env/environment';
+import { handleHttpError } from '../utils/http-error';
 import { Reservation } from '../models/reservation.model';
-import { handleHttpError } from './http-error';
 
 @Injectable({ providedIn: 'root' })
 export class ReservationService {
   private readonly http = inject(HttpClient);
-  private readonly url = `${API_URL}/reservations`;
+  private readonly url = `${environment.apiUrl}/reservations`;
 
   // json-server permet de filtrer directement avec ?eventId=...
   getByEvent(eventId: number): Observable<Reservation[]> {
