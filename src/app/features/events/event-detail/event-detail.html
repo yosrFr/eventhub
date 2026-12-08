@@ -1,0 +1,141 @@
+<a mat-button routerLink="/events" class="mb-4 -ml-3">
+  <mat-icon>arrow_back</mat-icon>
+  Tous les événements
+</a>
+
+@if (loading()) {
+  <mat-progress-bar mode="indeterminate" />
+} @else if (error()) {
+  <div class="rounded-xl border border-coral/30 bg-coral-light p-6 text-coral-dark">
+    <p class="font-medium">{{ error() }}</p>
+    <a mat-stroked-button routerLink="/events" class="mt-4">Retour à la liste</a>
+  </div>
+} @else if (event(); as e) {
+  <!-- En-tête -->
+  <section
+    class="relative overflow-hidden rounded-3xl bg-linear-to-br p-6 text-white sm:p-10"
+    [ngClass]="style()?.cover"
+  >
+    <mat-icon
+      class="pointer-events-none absolute -right-4 -bottom-8 !size-48 !text-[12rem] opacity-15"
+    >
+      {{ style()?.icon }}
+    </mat-icon>
+
+    <p class="text-sm font-semibold tracking-[0.15em] uppercase opacity-80">
+      {{ e.category }} · {{ e.city }}
+    </p>
+    <h1 class="mt-2 max-w-2xl font-display text-3xl leading-tight font-semibold sm:text-5xl">
+      {{ e.title }}
+    </h1>
+
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+      <span class="flex items-center gap-2">
+        <mat-icon class="!size-5 !text-xl">calendar_today</mat-icon>
+        {{ e.date | date: 'EEEE d MMMM y' }}
+      </span>
+      <span class="flex items-center gap-2">
+        <mat-icon class="!size-5 !text-xl">schedule</mat-icon>
+        {{ e.startTime }} – {{ e.endTime }}
+      </span>
+      <span class="flex items-center gap-2">
+        <mat-icon class="!size-5 !text-xl">location_on</mat-icon>
+        {{ e.venue }}
+      </span>
+      <span class="rounded-full bg-white/20 px-3 py-1 font-medium">{{ e.date | countdown }}</span>
+    </div>
+  </section>
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
+    <!-- Colonne principale -->
+    <div class="space-y-8">
+      <section>
+        <div class="flex flex-wrap items-center gap-3">
+          <app-status-badge [status]="e.status" />
+          <div class="ml-auto flex gap-2">
+            <button mat-stroked-button type="button" (click)="favorites.toggle(e.id)">
+              <mat-icon>{{ favorites.isFavorite(e.id) ? 'favorite' : 'favorite_border' }}</mat-icon>
+              {{ favorites.isFavorite(e.id) ? 'Dans mes favoris' : 'Ajouter aux favoris' }}
+            </button>
+            <a mat-stroked-button [routerLink]="['/events', e.id, 'edit']">
+              <mat-icon>edit</mat-icon>
+              Modifier
+            </a>
+          </div>
+        </div>
+
+        <h2 class="mt-6 font-display text-xl font-semibold">À propos</h2>
+        <p class="mt-2 leading-relaxed whitespace-pre-line text-ink-soft">
+          {{ e.description || 'Pas encore de description pour cet événement.' }}
+        </p>
+      </section>
+
+      <!-- Statistiques -->
+      <section
+        class="grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white"
+      >
+        <div class="p-4">
+          <p class="text-xs text-ink-soft">Remplissage</p>
+          <p class="font-display text-2xl font-semibold">{{ fillRate() | percent }}</p>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-ink-soft">Réservations</p>
+          <p class="font-display text-2xl font-semibold">{{ reservations().length }}</p>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-ink-soft">Recettes</p>
+          <p class="font-display text-2xl font-semibold">
+            {{ revenue() | currency: 'TND' : 'code' : '1.0-0' }}
+          </p>
+        </div>
+      </section>
+
+      <app-reservation-list [reservations]="reservations()" (cancel)="onCancel($event)" />
+    </div>
+
+    <!-- Colonne réservation -->
+    <aside class="h-fit rounded-2xl border border-line bg-white p-6 shadow-sm lg:sticky lg:top-24">
+      <div class="flex items-baseline justify-between">
+        <p class="font-display text-3xl font-semibold">
+          @if (e.price === 0) {
+            Gratuit
+          } @else {
+            {{ e.price | currency: 'TND' : 'code' : '1.0-0' }}
+          }
+        </p>
+        <p class="text-sm text-ink-soft">{{ e.bookedSeats }} / {{ e.capacity }} réservées</p>
+      </div>
+      <div class="mt-3 mb-6 h-1.5 w-full rounded-full bg-sand">
+        <div class="h-1.5 rounded-full bg-coral" [style.width.%]="fillRate() * 100"></div>
+      </div>
+
+      @switch (e.status) {
+        @case ('Annulé') {
+          <p class="rounded-lg bg-coral-light p-4 text-sm text-coral-dark">
+            Cet événement a été annulé, les réservations sont fermées.
+          </p>
+        }
+        @case ('Brouillon') {
+          <p class="rounded-lg bg-amber-light p-4 text-sm text-[#8a5a12]">
+            Événement en brouillon : publiez-le (bouton Modifier) pour ouvrir les réservations.
+          </p>
+        }
+        @default {
+          @if (isPast()) {
+            <p class="rounded-lg bg-sand p-4 text-sm text-ink-soft">Cet événement est terminé.</p>
+          } @else if (seatsLeft() === 0) {
+            <p class="rounded-lg bg-sand p-4 text-sm text-ink-soft">
+              C'est complet ! Revenez plus tard, des places peuvent se libérer.
+            </p>
+          } @else {
+            <app-reservation-form
+              [seatsLeft]="seatsLeft()"
+              [saving]="saving()"
+              (reserve)="onReserve($event)"
+            />
+          }
+        }
+      }
+    </aside>
+  </div>
+}

@@ -1,0 +1,102 @@
+@let e = event();
+
+<article
+  appHighlight="#fffaf4"
+  [appSoldOut]="seatsLeft()"
+  class="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow hover:shadow-md"
+  [ngClass]="{ 'opacity-60': e.status === 'Annulé' || isPast() }"
+>
+  <!-- Bannière colorée selon la catégorie -->
+  <a
+    [routerLink]="['/events', e.id]"
+    class="relative flex h-28 items-end justify-between bg-linear-to-br p-4 text-white no-underline"
+    [ngClass]="style().cover"
+  >
+    <span class="text-xs font-semibold tracking-[0.15em]">{{ e.category | uppercase }}</span>
+    <mat-icon class="!size-12 !text-5xl opacity-30">{{ style().icon }}</mat-icon>
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-4">
+    <div class="flex items-start justify-between gap-2">
+      <app-status-badge [status]="e.status" />
+      <button
+        mat-icon-button
+        type="button"
+        class="-mt-2 -mr-2"
+        [matTooltip]="favorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+        (click)="favoriteToggle.emit(e.id)"
+      >
+        <mat-icon [style.color]="favorite() ? '#d9483b' : null">
+          {{ favorite() ? 'favorite' : 'favorite_border' }}
+        </mat-icon>
+      </button>
+    </div>
+
+    <a [routerLink]="['/events', e.id]" class="text-ink no-underline">
+      <h3 class="font-display text-lg leading-snug font-semibold hover:text-coral">
+        {{ e.title }}
+      </h3>
+    </a>
+
+    <ul class="space-y-1 text-sm text-ink-soft">
+      <li class="flex items-center gap-2">
+        <mat-icon class="!size-4 !text-base">calendar_today</mat-icon>
+        {{ e.date | date: 'EEE d MMM y' }} · {{ e.startTime }}
+        <span class="ml-auto text-xs font-medium text-ink">{{ e.date | countdown }}</span>
+      </li>
+      <li class="flex items-center gap-2">
+        <mat-icon class="!size-4 !text-base">location_on</mat-icon>
+        {{ e.venue }}, {{ e.city }}
+      </li>
+    </ul>
+
+    @if (e.description) {
+      <p class="text-sm text-ink-soft">{{ e.description | truncate: 90 }}</p>
+    }
+
+    <!-- Remplissage -->
+    <div class="mt-auto pt-2">
+      <div class="mb-1.5 flex justify-between text-xs">
+        @if (e.status === 'Annulé') {
+          <span class="font-medium text-coral-dark">Événement annulé</span>
+        } @else if (seatsLeft() === 0) {
+          <span class="font-medium text-coral-dark">Plus aucune place</span>
+        } @else if (seatsLeft() <= 10) {
+          <span class="font-medium text-[#8a5a12]">Plus que {{ seatsLeft() }} places</span>
+        } @else {
+          <span class="text-ink-soft">{{ seatsLeft() }} places disponibles</span>
+        }
+        <span class="text-ink-soft">{{ e.bookedSeats }}/{{ e.capacity }}</span>
+      </div>
+      <div class="h-1.5 w-full rounded-full bg-sand">
+        <div
+          class="h-1.5 rounded-full transition-all"
+          [ngStyle]="{ width: fillRate() * 100 + '%', 'background-color': barColor() }"
+        ></div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-line pt-3">
+      <span class="font-semibold">
+        @if (e.price === 0) {
+          <span class="text-teal">Gratuit</span>
+        } @else {
+          {{ e.price | currency: 'TND' : 'code' : '1.0-0' }}
+        }
+      </span>
+
+      @if (showActions()) {
+        <div class="-mr-2 flex">
+          <a mat-icon-button [routerLink]="['/events', e.id, 'edit']" matTooltip="Modifier">
+            <mat-icon>edit</mat-icon>
+          </a>
+          <button mat-icon-button type="button" matTooltip="Supprimer" (click)="remove.emit(e)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      } @else {
+        <a mat-button [routerLink]="['/events', e.id]">Voir</a>
+      }
+    </div>
+  </div>
+</article>

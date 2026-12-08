@@ -1,0 +1,177 @@
+<a mat-button [routerLink]="editId() ? ['/events', editId()] : '/events'" class="mb-4 -ml-3">
+  <mat-icon>arrow_back</mat-icon>
+  Retour
+</a>
+
+<div class="mx-auto max-w-3xl">
+  <h1 class="font-display text-3xl font-semibold tracking-tight">
+    {{ editId() ? "Modifier l'événement" : 'Nouvel événement' }}
+  </h1>
+  <p class="mt-1 text-ink-soft">Les champs marqués d'un * sont obligatoires.</p>
+
+  @if (loading()) {
+    <div class="grid place-items-center py-20"><mat-spinner diameter="40" /></div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+      <!-- 1. Infos générales -->
+      <fieldset class="rounded-2xl border border-line bg-white p-6">
+        <legend class="px-2 font-display text-lg font-semibold">Informations générales</legend>
+
+        <mat-form-field class="mb-3 w-full">
+          <mat-label>Titre</mat-label>
+          <input matInput formControlName="title" placeholder="ex : Nuit du jazz à Carthage" />
+          @if (isValid('title')) {
+            <mat-icon matSuffix class="text-teal">check_circle</mat-icon>
+          }
+          @if (c.title.hasError('required')) {
+            <mat-error>Le titre est obligatoire</mat-error>
+          } @else if (c.title.hasError('whitespace')) {
+            <mat-error>Le titre ne peut pas contenir uniquement des espaces</mat-error>
+          } @else if (c.title.hasError('minlength')) {
+            <mat-error>Au moins 3 caractères</mat-error>
+          } @else if (c.title.hasError('maxlength')) {
+            <mat-error>80 caractères maximum</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="mb-3 w-full">
+          <mat-label>Catégorie</mat-label>
+          <mat-select formControlName="category">
+            @for (category of categories; track category) {
+              <mat-option [value]="category">{{ category }}</mat-option>
+            }
+          </mat-select>
+          @if (c.category.hasError('required')) {
+            <mat-error>Choisissez une catégorie</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="mb-3 w-full">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="4"></textarea>
+          <mat-hint align="end">{{ c.description.value.length }} / 300</mat-hint>
+          @if (c.description.hasError('maxlength')) {
+            <mat-error>300 caractères maximum</mat-error>
+          }
+        </mat-form-field>
+      </fieldset>
+
+      <!-- 2. Date et lieu -->
+      <fieldset class="rounded-2xl border border-line bg-white p-6">
+        <legend class="px-2 font-display text-lg font-semibold">Date et lieu</legend>
+
+        <div class="grid gap-x-4 sm:grid-cols-2">
+          <mat-form-field class="mb-3">
+            <mat-label>Lieu</mat-label>
+            <input matInput formControlName="venue" placeholder="ex : Cité de la Culture" />
+            @if (isValid('venue')) {
+              <mat-icon matSuffix class="text-teal">check_circle</mat-icon>
+            }
+            <mat-error>Le lieu est obligatoire</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="mb-3">
+            <mat-label>Ville</mat-label>
+            <input matInput formControlName="city" />
+            @if (isValid('city')) {
+              <mat-icon matSuffix class="text-teal">check_circle</mat-icon>
+            }
+            <mat-error>La ville est obligatoire</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="grid gap-x-4 sm:grid-cols-3">
+          <mat-form-field class="mb-3">
+            <mat-label>Date</mat-label>
+            <input matInput type="date" formControlName="date" />
+            @if (c.date.hasError('required')) {
+              <mat-error>La date est obligatoire</mat-error>
+            } @else if (c.date.hasError('pastDate')) {
+              <mat-error>La date est déjà passée</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field class="mb-3">
+            <mat-label>Début</mat-label>
+            <input matInput type="time" formControlName="startTime" />
+            <mat-error>Heure obligatoire</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="mb-3">
+            <mat-label>Fin</mat-label>
+            <input matInput type="time" formControlName="endTime" />
+            <mat-error>Heure obligatoire</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Erreur du validateur de groupe (timeRangeValidator) -->
+        @if (form.hasError('timeRange') && (c.endTime.touched || c.startTime.touched)) {
+          <p class="-mt-2 flex items-center gap-2 text-sm text-coral-dark">
+            <mat-icon class="!size-4 !text-base">error</mat-icon>
+            L'heure de fin doit être après l'heure de début.
+          </p>
+        }
+      </fieldset>
+
+      <!-- 3. Billetterie -->
+      <fieldset class="rounded-2xl border border-line bg-white p-6">
+        <legend class="px-2 font-display text-lg font-semibold">Billetterie</legend>
+
+        <div class="grid gap-x-4 sm:grid-cols-2">
+          <mat-form-field class="mb-3">
+            <mat-label>Prix</mat-label>
+            <input matInput type="number" formControlName="price" min="0" />
+            <span matTextSuffix>&nbsp;TND</span>
+            <mat-hint>0 pour un événement gratuit</mat-hint>
+            @if (c.price.hasError('required')) {
+              <mat-error>Le prix est obligatoire</mat-error>
+            } @else if (c.price.hasError('min')) {
+              <mat-error>Le prix ne peut pas être négatif</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field class="mb-3">
+            <mat-label>Capacité</mat-label>
+            <input matInput type="number" formControlName="capacity" min="1" />
+            <span matTextSuffix>&nbsp;places</span>
+            @if (bookedSeats() > 0) {
+              <mat-hint>{{ bookedSeats() }} places déjà réservées</mat-hint>
+            }
+            @if (c.capacity.hasError('required')) {
+              <mat-error>La capacité est obligatoire</mat-error>
+            } @else if (c.capacity.hasError('min')) {
+              <mat-error>Minimum {{ c.capacity.getError('min').min }} places</mat-error>
+            } @else if (c.capacity.hasError('max')) {
+              <mat-error>5000 places maximum</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <p class="mb-2 text-sm font-medium">Statut *</p>
+        <mat-button-toggle-group formControlName="status" aria-label="Statut de l'événement">
+          @for (status of statuses; track status) {
+            <mat-button-toggle [value]="status">{{ status }}</mat-button-toggle>
+          }
+        </mat-button-toggle-group>
+      </fieldset>
+
+      <div class="flex justify-end gap-3">
+        <a mat-stroked-button [routerLink]="editId() ? ['/events', editId()] : '/events'"
+          >Annuler</a
+        >
+        <button
+          mat-flat-button
+          type="submit"
+          class="min-w-40"
+          [disabled]="form.invalid || saving()"
+        >
+          @if (saving()) {
+            <mat-spinner diameter="20" />
+          } @else {
+            {{ editId() ? 'Enregistrer' : "Créer l'événement" }}
+          }
+        </button>
+      </div>
+    </form>
+  }
+</div>

@@ -1,0 +1,92 @@
+<section class="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+  <div>
+    <h1 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+      Les prochains événements
+    </h1>
+    <p class="mt-2 text-ink-soft">
+      Concerts, ateliers, conférences… gérez la programmation et suivez les réservations.
+    </p>
+  </div>
+
+  <dl class="flex gap-6 text-sm">
+    <div>
+      <dt class="text-ink-soft">À venir</dt>
+      <dd class="font-display text-2xl font-semibold">{{ eventService.upcomingCount() }}</dd>
+    </div>
+    <div>
+      <dt class="text-ink-soft">Places réservées</dt>
+      <dd class="font-display text-2xl font-semibold">{{ totalBooked() | number }}</dd>
+    </div>
+    <div>
+      <dt class="text-ink-soft">Recettes</dt>
+      <dd class="font-display text-2xl font-semibold">
+        {{ totalRevenue() | currency: 'TND' : 'code' : '1.0-0' }}
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<!-- Recherche + filtres -->
+<section class="mb-6 flex flex-col gap-3 lg:flex-row lg:items-center">
+  <mat-form-field subscriptSizing="dynamic" class="w-full lg:w-80">
+    <mat-icon matPrefix>search</mat-icon>
+    <input
+      #searchInput
+      matInput
+      placeholder="Titre, ville, lieu…"
+      [value]="search()"
+      (input)="onSearch(searchInput.value)"
+    />
+  </mat-form-field>
+
+  <mat-chip-listbox
+    aria-label="Filtrer par catégorie"
+    [value]="category()"
+    (change)="category.set($event.value ?? ALL)"
+  >
+    <mat-chip-option [value]="ALL">Toutes</mat-chip-option>
+    @for (item of countByCategory() | keyvalue; track item.key) {
+      <mat-chip-option [value]="item.key">{{ item.key }} · {{ item.value }}</mat-chip-option>
+    }
+  </mat-chip-listbox>
+</section>
+
+@if (eventService.loading()) {
+  <mat-progress-bar mode="indeterminate" class="mb-6" />
+}
+
+@if (eventService.error(); as error) {
+  <div
+    class="flex flex-col items-start gap-3 rounded-xl border border-coral/30 bg-coral-light p-5 sm:flex-row sm:items-center"
+  >
+    <mat-icon class="text-coral-dark">cloud_off</mat-icon>
+    <p class="flex-1 text-coral-dark">{{ error }}</p>
+    <button mat-stroked-button type="button" (click)="eventService.loadAll()">Réessayer</button>
+  </div>
+} @else {
+  <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    @for (event of filteredEvents(); track event.id) {
+      <app-event-card
+        [event]="event"
+        [favorite]="favorites.isFavorite(event.id)"
+        (favoriteToggle)="favorites.toggle($event)"
+        (remove)="onRemove($event)"
+      />
+    } @empty {
+      @if (!eventService.loading()) {
+        <div class="col-span-full rounded-2xl border border-dashed border-line py-16 text-center">
+          <p class="font-display text-xl">Aucun événement trouvé</p>
+          <p class="mt-1 text-sm text-ink-soft">
+            Essayez une autre recherche ou créez un nouvel événement.
+          </p>
+          <div class="mt-6 flex justify-center gap-2">
+            <button mat-stroked-button type="button" (click)="resetFilters()">
+              Effacer les filtres
+            </button>
+            <a mat-flat-button routerLink="/events/new">Créer un événement</a>
+          </div>
+        </div>
+      }
+    }
+  </section>
+}
