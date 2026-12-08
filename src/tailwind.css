@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+/*
+  Palette du projet : on reste sur des tons chauds (ambiance affiche de concert / théâtre).
+  Le corail est la couleur principale, le teal sert pour tout ce qui est "disponible / succès".
+  Les mêmes couleurs sont utilisées dans le thème Material (voir _theme-colors.scss).
+*/
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --color-ink: #231d26;
+  --color-ink-soft: #5c5360;
+  --color-cream: #faf6f0;
+  --color-sand: #f1e8dc;
+  --color-line: #e6dccf;
+
+  --color-coral: #d9483b;
+  --color-coral-dark: #b12b22;
+  --color-coral-light: #ffe3dd;
+
+  --color-teal: #2a8c82;
+  --color-teal-dark: #1d5c63;
+  --color-teal-light: #dcf1ed;
+
+  --color-amber: #e8a13a;
+  --color-amber-light: #fcefd8;
+}

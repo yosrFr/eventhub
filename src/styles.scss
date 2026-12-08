@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use './theme-colors' as theme;
+
+// Thème Material 3 généré avec : ng generate @angular/material:theme-color
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: (
+        plain-family: 'DM Sans Variable',
+        brand-family: 'Fraunces Variable',
+      ),
+      density: 0,
+    )
+  );
+
+  // Champs de formulaire un peu plus arrondis que ceux par défaut
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: 10px,
+    )
+  );
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+// Couleurs des notifications (NotificationService)
+.snack-success {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #1d5c63,
+      supporting-text-color: #ffffff,
+      button-color: #dcf1ed,
+    )
+  );
+}
+
+.snack-error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: #8f100d,
+      supporting-text-color: #ffffff,
+      button-color: #ffdad5,
+    )
+  );
+}
+
+// Styles utilisés par SoldOutDirective.
+// Ils sont ici (et pas dans un composant) parce que la directive crée
+// l'étiquette avec Renderer2 : l'encapsulation des composants ne s'applique pas.
+.sold-out {
+  position: relative;
+  filter: grayscale(0.6);
+}
+
+.sold-out-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -6px;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 4px 0 0 4px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+}
