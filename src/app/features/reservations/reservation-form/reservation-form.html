@@ -1,0 +1,73 @@
+<form #reservationForm="ngForm" (ngSubmit)="onSubmit(reservationForm)" class="flex flex-col">
+  <h2 class="mb-3 font-display text-lg font-semibold">Réserver des places</h2>
+
+  <mat-form-field class="mb-2">
+    <mat-label>Nom complet</mat-label>
+    <input
+      matInput
+      name="fullName"
+      [(ngModel)]="model.fullName"
+      #fullName="ngModel"
+      required
+      minlength="3"
+    />
+    @if (fullName.hasError('required')) {
+      <mat-error>Le nom est obligatoire</mat-error>
+    } @else if (fullName.hasError('minlength')) {
+      <mat-error>Au moins 3 caractères</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field class="mb-2">
+    <mat-label>Email</mat-label>
+    <input
+      matInput
+      type="email"
+      name="email"
+      [(ngModel)]="model.email"
+      #email="ngModel"
+      required
+      email
+    />
+    @if (email.hasError('required')) {
+      <mat-error>L'email est obligatoire</mat-error>
+    } @else if (email.hasError('email')) {
+      <mat-error>Adresse email invalide</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field class="mb-2">
+    <mat-label>Nombre de places</mat-label>
+    <input
+      matInput
+      type="number"
+      name="seats"
+      [(ngModel)]="model.seats"
+      #seats="ngModel"
+      required
+      [min]="1"
+      [max]="maxSeats()"
+    />
+    <mat-hint>Maximum {{ maxSeats() }} par réservation</mat-hint>
+    @if (seats.hasError('required')) {
+      <mat-error>Indiquez un nombre de places</mat-error>
+    } @else if (seats.hasError('min')) {
+      <mat-error>Au moins 1 place</mat-error>
+    } @else if (seats.hasError('max')) {
+      <mat-error>Pas plus de {{ maxSeats() }} places</mat-error>
+    }
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    type="submit"
+    class="mt-2 !h-12"
+    [disabled]="reservationForm.invalid || saving()"
+  >
+    @if (saving()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      Confirmer la réservation
+    }
+  </button>
+</form>

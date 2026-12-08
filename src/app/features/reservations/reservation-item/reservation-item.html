@@ -1,0 +1,28 @@
+@let r = reservation();
+<div appHighlight class="flex items-center gap-4 px-4 py-3">
+  <span
+    class="grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold text-white"
+    [ngStyle]="{ 'background-color': avatarColor() }"
+  >
+    {{ r.fullName | initials }}
+  </span>
+
+  <div class="min-w-0 flex-1">
+    <p class="truncate font-medium">{{ r.fullName | titlecase }}</p>
+    <p class="truncate text-sm text-ink-soft">{{ r.email | lowercase }}</p>
+  </div>
+
+  <div class="hidden text-right text-sm sm:block">
+    <p class="font-medium">{{ r.seats | i18nPlural: seatsLabel }}</p>
+    <p class="text-ink-soft">{{ r.createdAt | date: 'd MMM, HH:mm' }}</p>
+  </div>
+
+  <button
+    mat-icon-button
+    type="button"
+    matTooltip="Annuler la réservation"
+    (click)="cancel.emit(r)"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

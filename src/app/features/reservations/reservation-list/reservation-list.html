@@ -1,0 +1,23 @@
+<section>
+  <div class="mb-3 flex items-baseline justify-between">
+    <h2 class="font-display text-xl font-semibold">Réservations</h2>
+    <span class="text-sm text-ink-soft">{{ totalSeats() }} places au total</span>
+  </div>
+
+  <div class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+    @for (
+      reservation of showAll() ? reservations() : (reservations() | slice: 0 : PREVIEW_SIZE);
+      track reservation.id
+    ) {
+      <app-reservation-item [reservation]="reservation" (cancel)="cancel.emit($event)" />
+    } @empty {
+      <p class="p-6 text-center text-sm text-ink-soft">Aucune réservation pour le moment.</p>
+    }
+  </div>
+
+  @if (reservations().length > PREVIEW_SIZE) {
+    <button mat-button type="button" class="mt-2" (click)="showAll.set(!showAll())">
+      {{ showAll() ? 'Afficher moins' : 'Voir les ' + reservations().length + ' réservations' }}
+    </button>
+  }
+</section>
