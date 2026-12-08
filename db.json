@@ -1,0 +1,454 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "Nuit du jazz à Carthage",
+      "category": "Concert",
+      "description": "Trois formations tunisiennes et un invité surprise pour une soirée jazz en plein air, face à la mer. Ouverture des portes à 20h.",
+      "venue": "Théâtre de l'Acropolium",
+      "city": "Carthage",
+      "date": "2027-01-16",
+      "startTime": "20:30",
+      "endTime": "23:30",
+      "price": 45,
+      "capacity": 60,
+      "status": "Publié",
+      "bookedSeats": 37
+    },
+    {
+      "id": 2,
+      "title": "Atelier poterie traditionnelle",
+      "category": "Atelier",
+      "description": "Initiation au tournage et à la décoration de la poterie de Nabeul avec un artisan. Tout le matériel est fourni, prévoir une tenue qui ne craint rien.",
+      "venue": "Maison de l'artisanat",
+      "city": "Nabeul",
+      "date": "2026-12-19",
+      "startTime": "10:00",
+      "endTime": "13:00",
+      "price": 60,
+      "capacity": 12,
+      "status": "Publié",
+      "bookedSeats": 12
+    },
+    {
+      "id": 3,
+      "title": "L'IA dans les PME tunisiennes",
+      "category": "Conférence",
+      "description": "Retours d'expérience de chefs d'entreprise et d'ingénieurs sur l'intégration de l'intelligence artificielle dans les petites structures. Entrée libre sur inscription.",
+      "venue": "Cité de la Culture",
+      "city": "Tunis",
+      "date": "2027-02-04",
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "price": 0,
+      "capacity": 150,
+      "status": "Publié",
+      "bookedSeats": 11
+    },
+    {
+      "id": 4,
+      "title": "Semi-marathon de Sousse",
+      "category": "Sport",
+      "description": "21 km le long de la corniche. Retrait des dossards la veille au départ de la course.",
+      "venue": "Corniche de Boujaafar",
+      "city": "Sousse",
+      "date": "2027-03-07",
+      "startTime": "07:30",
+      "endTime": "12:00",
+      "price": 30,
+      "capacity": 500,
+      "status": "Publié",
+      "bookedSeats": 5
+    },
+    {
+      "id": 5,
+      "title": "Médina en lumière",
+      "category": "Exposition",
+      "description": "Exposition photo consacrée aux portes, ruelles et artisans de la médina de Tunis, prises à l'aube et à la tombée de la nuit.",
+      "venue": "Dar Ben Abdallah",
+      "city": "Tunis",
+      "date": "2026-12-12",
+      "startTime": "10:00",
+      "endTime": "18:00",
+      "price": 10,
+      "capacity": 40,
+      "status": "Publié",
+      "bookedSeats": 32
+    },
+    {
+      "id": 6,
+      "title": "Soirée malouf",
+      "category": "Concert",
+      "description": "Concert de musique andalouse dans le palais Ennejma Ezzahra.",
+      "venue": "Ennejma Ezzahra",
+      "city": "Sidi Bou Saïd",
+      "date": "2026-11-22",
+      "startTime": "19:00",
+      "endTime": "21:30",
+      "price": 35,
+      "capacity": 50,
+      "status": "Publié",
+      "bookedSeats": 20
+    },
+    {
+      "id": 7,
+      "title": "Débuter avec Angular",
+      "category": "Atelier",
+      "description": "Une journée pour construire sa première application Angular : composants, services, formulaires et routage.",
+      "venue": "Technopole de Sfax",
+      "city": "Sfax",
+      "date": "2027-01-09",
+      "startTime": "09:00",
+      "endTime": "16:00",
+      "price": 25,
+      "capacity": 25,
+      "status": "Brouillon",
+      "bookedSeats": 0
+    },
+    {
+      "id": 8,
+      "title": "Tournoi de padel amateur",
+      "category": "Sport",
+      "description": "Tournoi en double, niveau débutant à intermédiaire. Annulé faute de terrains disponibles.",
+      "venue": "Club Yasmine",
+      "city": "Hammamet",
+      "date": "2026-12-27",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "price": 20,
+      "capacity": 32,
+      "status": "Annulé",
+      "bookedSeats": 6
+    }
+  ],
+  "reservations": [
+    {
+      "id": 1,
+      "eventId": 1,
+      "fullName": "Lina Dridi",
+      "email": "lina.dridi@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-11-05T18:05:00"
+    },
+    {
+      "id": 2,
+      "eventId": 1,
+      "fullName": "Sarra Gharbi",
+      "email": "sarra.gharbi@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-10-27T13:05:00"
+    },
+    {
+      "id": 3,
+      "eventId": 1,
+      "fullName": "Meriem Kchaou",
+      "email": "meriem.kchaou@gmail.com",
+      "seats": 6,
+      "createdAt": "2026-10-07T09:48:00"
+    },
+    {
+      "id": 4,
+      "eventId": 1,
+      "fullName": "Aziz Ben Amor",
+      "email": "aziz.benamor@gmail.com",
+      "seats": 3,
+      "createdAt": "2026-10-03T09:48:00"
+    },
+    {
+      "id": 5,
+      "eventId": 1,
+      "fullName": "Youssef Trabelsi",
+      "email": "youssef.trabelsi@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-10-27T11:05:00"
+    },
+    {
+      "id": 6,
+      "eventId": 1,
+      "fullName": "Chaima Zouari",
+      "email": "chaima.zouari@gmail.com",
+      "seats": 5,
+      "createdAt": "2026-11-19T08:17:00"
+    },
+    {
+      "id": 7,
+      "eventId": 1,
+      "fullName": "Youssef Trabelsi",
+      "email": "youssef.trabelsi@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-10-18T12:48:00"
+    },
+    {
+      "id": 8,
+      "eventId": 1,
+      "fullName": "Ines Hammami",
+      "email": "ines.hammami@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-10-18T17:32:00"
+    },
+    {
+      "id": 9,
+      "eventId": 1,
+      "fullName": "Anis Belhadj",
+      "email": "anis.belhadj@gmail.com",
+      "seats": 6,
+      "createdAt": "2026-10-27T09:17:00"
+    },
+    {
+      "id": 10,
+      "eventId": 1,
+      "fullName": "Omar Khelifi",
+      "email": "omar.khelifi@gmail.com",
+      "seats": 3,
+      "createdAt": "2026-10-04T17:05:00"
+    },
+    {
+      "id": 11,
+      "eventId": 2,
+      "fullName": "Skander Haddad",
+      "email": "skander.haddad@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-07T18:48:00"
+    },
+    {
+      "id": 12,
+      "eventId": 2,
+      "fullName": "Lina Dridi",
+      "email": "lina.dridi@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-11-15T13:32:00"
+    },
+    {
+      "id": 13,
+      "eventId": 2,
+      "fullName": "Walid Mansouri",
+      "email": "walid.mansouri@gmail.com",
+      "seats": 3,
+      "createdAt": "2026-10-26T19:17:00"
+    },
+    {
+      "id": 14,
+      "eventId": 2,
+      "fullName": "Sarra Gharbi",
+      "email": "sarra.gharbi@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-11-19T16:48:00"
+    },
+    {
+      "id": 15,
+      "eventId": 2,
+      "fullName": "Lina Dridi",
+      "email": "lina.dridi@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-24T12:05:00"
+    },
+    {
+      "id": 16,
+      "eventId": 3,
+      "fullName": "Mehdi Jaziri",
+      "email": "mehdi.jaziri@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-11-17T10:32:00"
+    },
+    {
+      "id": 17,
+      "eventId": 3,
+      "fullName": "Ines Hammami",
+      "email": "ines.hammami@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-16T08:05:00"
+    },
+    {
+      "id": 18,
+      "eventId": 3,
+      "fullName": "Anis Belhadj",
+      "email": "anis.belhadj@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-11-19T13:32:00"
+    },
+    {
+      "id": 19,
+      "eventId": 3,
+      "fullName": "Skander Haddad",
+      "email": "skander.haddad@gmail.com",
+      "seats": 3,
+      "createdAt": "2026-11-16T09:05:00"
+    },
+    {
+      "id": 20,
+      "eventId": 3,
+      "fullName": "Rania Ayari",
+      "email": "rania.ayari@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-10-16T08:32:00"
+    },
+    {
+      "id": 21,
+      "eventId": 3,
+      "fullName": "Chaima Zouari",
+      "email": "chaima.zouari@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-11-22T12:48:00"
+    },
+    {
+      "id": 22,
+      "eventId": 3,
+      "fullName": "Omar Khelifi",
+      "email": "omar.khelifi@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-01T13:17:00"
+    },
+    {
+      "id": 23,
+      "eventId": 4,
+      "fullName": "Skander Haddad",
+      "email": "skander.haddad@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-11-04T08:17:00"
+    },
+    {
+      "id": 24,
+      "eventId": 4,
+      "fullName": "Hamza Ferchichi",
+      "email": "hamza.ferchichi@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-10-05T14:48:00"
+    },
+    {
+      "id": 25,
+      "eventId": 4,
+      "fullName": "Fares Sassi",
+      "email": "fares.sassi@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-10-03T15:48:00"
+    },
+    {
+      "id": 26,
+      "eventId": 4,
+      "fullName": "Anis Belhadj",
+      "email": "anis.belhadj@gmail.com",
+      "seats": 1,
+      "createdAt": "2026-10-09T21:48:00"
+    },
+    {
+      "id": 27,
+      "eventId": 5,
+      "fullName": "Anis Belhadj",
+      "email": "anis.belhadj@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-09T13:48:00"
+    },
+    {
+      "id": 28,
+      "eventId": 5,
+      "fullName": "Walid Mansouri",
+      "email": "walid.mansouri@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-10-05T10:17:00"
+    },
+    {
+      "id": 29,
+      "eventId": 5,
+      "fullName": "Walid Mansouri",
+      "email": "walid.mansouri@gmail.com",
+      "seats": 6,
+      "createdAt": "2026-10-22T08:48:00"
+    },
+    {
+      "id": 30,
+      "eventId": 5,
+      "fullName": "Chaima Zouari",
+      "email": "chaima.zouari@gmail.com",
+      "seats": 5,
+      "createdAt": "2026-11-06T12:05:00"
+    },
+    {
+      "id": 31,
+      "eventId": 5,
+      "fullName": "Ines Hammami",
+      "email": "ines.hammami@gmail.com",
+      "seats": 3,
+      "createdAt": "2026-11-14T17:32:00"
+    },
+    {
+      "id": 32,
+      "eventId": 5,
+      "fullName": "Ines Hammami",
+      "email": "ines.hammami@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-10-23T15:48:00"
+    },
+    {
+      "id": 33,
+      "eventId": 5,
+      "fullName": "Salma Rekik",
+      "email": "salma.rekik@gmail.com",
+      "seats": 6,
+      "createdAt": "2026-11-13T09:48:00"
+    },
+    {
+      "id": 34,
+      "eventId": 5,
+      "fullName": "Salma Rekik",
+      "email": "salma.rekik@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-10-02T09:17:00"
+    },
+    {
+      "id": 35,
+      "eventId": 6,
+      "fullName": "Yasmine Mejri",
+      "email": "yasmine.mejri@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-10-06T13:05:00"
+    },
+    {
+      "id": 36,
+      "eventId": 6,
+      "fullName": "Mehdi Jaziri",
+      "email": "mehdi.jaziri@gmail.com",
+      "seats": 6,
+      "createdAt": "2026-10-01T16:05:00"
+    },
+    {
+      "id": 37,
+      "eventId": 6,
+      "fullName": "Omar Khelifi",
+      "email": "omar.khelifi@gmail.com",
+      "seats": 3,
+      "createdAt": "2026-10-20T09:17:00"
+    },
+    {
+      "id": 38,
+      "eventId": 6,
+      "fullName": "Skander Haddad",
+      "email": "skander.haddad@gmail.com",
+      "seats": 5,
+      "createdAt": "2026-10-13T18:32:00"
+    },
+    {
+      "id": 39,
+      "eventId": 6,
+      "fullName": "Omar Khelifi",
+      "email": "omar.khelifi@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-20T15:05:00"
+    },
+    {
+      "id": 40,
+      "eventId": 8,
+      "fullName": "Mehdi Jaziri",
+      "email": "mehdi.jaziri@gmail.com",
+      "seats": 2,
+      "createdAt": "2026-11-28T15:48:00"
+    },
+    {
+      "id": 41,
+      "eventId": 8,
+      "fullName": "Fares Sassi",
+      "email": "fares.sassi@gmail.com",
+      "seats": 4,
+      "createdAt": "2026-10-10T10:05:00"
+    }
+  ]
+}
