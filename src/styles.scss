@@ -44,9 +44,9 @@ body {
 .snack-success {
   @include mat.snack-bar-overrides(
     (
-      container-color: #1d5c63,
+      container-color: var(--color-teal-dark),
       supporting-text-color: #ffffff,
-      button-color: #dcf1ed,
+      button-color: var(--color-teal-light),
     )
   );
 }
@@ -54,9 +54,9 @@ body {
 .snack-error {
   @include mat.snack-bar-overrides(
     (
-      container-color: #8f100d,
+      container-color: var(--color-coral-dark),
       supporting-text-color: #ffffff,
-      button-color: #ffdad5,
+      button-color: var(--color-coral-light),
     )
   );
 }

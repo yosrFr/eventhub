@@ -5,7 +5,7 @@
   Le corail est la couleur principale, le teal sert pour tout ce qui est "disponible / succès".
   Les mêmes couleurs sont utilisées dans le thème Material (voir _theme-colors.scss).
 */
-@theme {
+@theme static {
   --font-sans: 'DM Sans Variable', system-ui, sans-serif;
   --font-display: 'Fraunces Variable', Georgia, serif;
 
@@ -24,5 +24,10 @@
   --color-teal-light: #dcf1ed;
 
   --color-amber: #e8a13a;
+  --color-amber-dark: #8a5a12;
   --color-amber-light: #fcefd8;
+
+  /* utilisées pour les catégories et les avatars */
+  --color-plum: #8b6bb5;
+  --color-slate: #3b5566;
 }

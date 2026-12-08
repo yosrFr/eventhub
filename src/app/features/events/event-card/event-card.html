@@ -1,7 +1,7 @@
 @let e = event();
 
 <article
-  appHighlight="#fffaf4"
+  text-amber-appHighlight="var(--color-cream)"
   [appSoldOut]="seatsLeft()"
   class="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow hover:shadow-md"
   [ngClass]="{ 'opacity-60': e.status === 'Annulé' || isPast() }"
@@ -26,7 +26,7 @@
         [matTooltip]="favorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
         (click)="favoriteToggle.emit(e.id)"
       >
-        <mat-icon [style.color]="favorite() ? '#d9483b' : null">
+        <mat-icon [style.color]="favorite() ? 'var(--color-coral)' : null">
           {{ favorite() ? 'favorite' : 'favorite_border' }}
         </mat-icon>
       </button>
@@ -62,7 +62,7 @@
         } @else if (seatsLeft() === 0) {
           <span class="font-medium text-coral-dark">Plus aucune place</span>
         } @else if (seatsLeft() <= 10) {
-          <span class="font-medium text-[#8a5a12]">Plus que {{ seatsLeft() }} places</span>
+          <span class="font-medium text-amber-dark">Plus que {{ seatsLeft() }} places</span>
         } @else {
           <span class="text-ink-soft">{{ seatsLeft() }} places disponibles</span>
         }

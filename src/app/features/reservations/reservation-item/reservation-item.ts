@@ -4,12 +4,18 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
-import { Reservation } from '../../../core/models/reservation.model';
-import { HighlightDirective } from '../../../shared/directives/highlight.directive';
-import { InitialsPipe } from '../../../shared/pipes/initials.pipe';
+import { Reservation } from '@core/models/reservation.model';
+import { HighlightDirective } from '@shared/directives/highlight.directive';
+import { InitialsPipe } from '@shared/pipes/initials.pipe';
 
 // Couleurs des avatars, prises dans la palette du site
-const AVATAR_COLORS = ['#d9483b', '#2a8c82', '#e8a13a', '#8b6bb5', '#3b5566'];
+const AVATAR_COLORS = [
+  'var(--color-coral)',
+  'var(--color-teal)',
+  'var(--color-amber)',
+  'var(--color-plum)',
+  'var(--color-slate)',
+];
 
 @Component({
   selector: 'app-reservation-item',
