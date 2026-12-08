@@ -40,12 +40,12 @@
 
     <ul class="space-y-1 text-sm text-ink-soft">
       <li class="flex items-center gap-2">
-        <mat-icon class="!size-4 !text-base">calendar_today</mat-icon>
+        <mat-icon class="!size-4 !text-base !leading-none">calendar_today</mat-icon>
         {{ e.date | date: 'EEE d MMM y' }} · {{ e.startTime }}
         <span class="ml-auto text-xs font-medium text-ink">{{ e.date | countdown }}</span>
       </li>
       <li class="flex items-center gap-2">
-        <mat-icon class="!size-4 !text-base">location_on</mat-icon>
+        <mat-icon class="!size-4 !text-base !leading-none">location_on</mat-icon>
         {{ e.venue }}, {{ e.city }}
       </li>
     </ul>

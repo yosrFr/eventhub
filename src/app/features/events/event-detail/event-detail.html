@@ -31,15 +31,15 @@
 
     <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
       <span class="flex items-center gap-2">
-        <mat-icon class="!size-5 !text-xl">calendar_today</mat-icon>
+        <mat-icon class="!size-5 !text-xl !leading-none">calendar_today</mat-icon>
         {{ e.date | date: 'EEEE d MMMM y' }}
       </span>
       <span class="flex items-center gap-2">
-        <mat-icon class="!size-5 !text-xl">schedule</mat-icon>
+        <mat-icon class="!size-5 !text-xl !leading-none">schedule</mat-icon>
         {{ e.startTime }} – {{ e.endTime }}
       </span>
       <span class="flex items-center gap-2">
-        <mat-icon class="!size-5 !text-xl">location_on</mat-icon>
+        <mat-icon class="!size-5 !text-xl !leading-none">location_on</mat-icon>
         {{ e.venue }}
       </span>
       <span class="rounded-full bg-white/20 px-3 py-1 font-medium">{{ e.date | countdown }}</span>

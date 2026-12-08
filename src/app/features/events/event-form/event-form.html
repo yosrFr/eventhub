@@ -107,7 +107,7 @@
         <!-- Erreur du validateur de groupe (timeRangeValidator) -->
         @if (form.hasError('timeRange') && (c.endTime.touched || c.startTime.touched)) {
           <p class="-mt-2 flex items-center gap-2 text-sm text-coral-dark">
-            <mat-icon class="!size-4 !text-base">error</mat-icon>
+            <mat-icon class="!size-4 !text-base !leading-none">error</mat-icon>
             L'heure de fin doit être après l'heure de début.
           </p>
         }
