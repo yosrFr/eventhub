@@ -3,7 +3,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, catchError, finalize, tap } from 'rxjs';
 
 import { API_URL } from '../api.config';
-import { EventItem, isPast } from '../models/event.model';
+import { EventItem } from '../models/event.model';
+import { isPast } from '../utils/event.utils';
 import { handleHttpError } from './http-error';
 
 /**

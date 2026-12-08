@@ -5,12 +5,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 
-import { CATEGORY_STYLE, EventItem, isPast, seatsLeft } from '../../../core/models/event.model';
+import { EventItem } from '../../../core/models/event.model';
 import { StatusBadge } from '../../../shared/components/status-badge/status-badge';
 import { HighlightDirective } from '../../../shared/directives/highlight.directive';
 import { SoldOutDirective } from '../../../shared/directives/sold-out.directive';
 import { CountdownPipe } from '../../../shared/pipes/countdown.pipe';
 import { TruncatePipe } from '../../../shared/pipes/truncate.pipe';
+import { CATEGORY_STYLE } from '../category-style';
+import { isPast, seatsLeft } from '../../../core/utils/event.utils';
 
 /**
  * Carte d'un événement (composant "présentation").

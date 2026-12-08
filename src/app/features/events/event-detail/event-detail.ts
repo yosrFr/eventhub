@@ -7,7 +7,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { finalize, forkJoin, map, switchMap, tap } from 'rxjs';
 
-import { CATEGORY_STYLE, EventItem, isPast, seatsLeft } from '../../../core/models/event.model';
+import { EventItem } from '../../../core/models/event.model';
 import { Reservation, ReservationRequest } from '../../../core/models/reservation.model';
 import { EventService } from '../../../core/services/event.service';
 import { FavoritesService } from '../../../core/services/favorites.service';
@@ -17,6 +17,8 @@ import { StatusBadge } from '../../../shared/components/status-badge/status-badg
 import { CountdownPipe } from '../../../shared/pipes/countdown.pipe';
 import { ReservationForm } from '../../reservations/reservation-form/reservation-form';
 import { ReservationList } from '../../reservations/reservation-list/reservation-list';
+import { CATEGORY_STYLE } from '../category-style';
+import { isPast, seatsLeft } from '../../../core/utils/event.utils';
 
 @Component({
   selector: 'app-event-detail',

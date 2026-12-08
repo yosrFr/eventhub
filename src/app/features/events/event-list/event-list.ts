@@ -8,11 +8,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { RouterLink } from '@angular/router';
 
-import { EventItem, isPast } from '../../../core/models/event.model';
+import { EventItem } from '../../../core/models/event.model';
 import { EventService } from '../../../core/services/event.service';
 import { FavoritesService } from '../../../core/services/favorites.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { EventCard } from '../event-card/event-card';
+import { isPast } from '../../../core/utils/event.utils';
 
 const ALL = 'Toutes';
 

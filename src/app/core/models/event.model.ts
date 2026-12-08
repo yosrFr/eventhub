@@ -29,28 +29,3 @@ export const EVENT_CATEGORIES: EventCategory[] = [
   'Sport',
   'Exposition',
 ];
-
-// Icône Material + dégradé de la bannière pour chaque catégorie
-export const CATEGORY_STYLE: Record<EventCategory, { icon: string; cover: string }> = {
-  Concert: { icon: 'music_note', cover: 'from-[#d9483b] to-[#7e1f3d]' },
-  Atelier: { icon: 'palette', cover: 'from-[#e8a13a] to-[#c0612b]' },
-  Conférence: { icon: 'mic', cover: 'from-[#3b5566] to-[#231d26]' },
-  Sport: { icon: 'directions_run', cover: 'from-[#2a8c82] to-[#1d5c63]' },
-  Exposition: { icon: 'photo_camera', cover: 'from-[#8b6bb5] to-[#43305f]' },
-};
-
-// Petites fonctions utilisées à plusieurs endroits (carte, détail, favoris)
-export function seatsLeft(event: EventItem): number {
-  return Math.max(event.capacity - event.bookedSeats, 0);
-}
-
-export function isPast(event: EventItem): boolean {
-  return event.date < todayIso();
-}
-
-// Date du jour au format 'YYYY-MM-DD' (en heure locale, pas en UTC)
-export function todayIso(): string {
-  const now = new Date();
-  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-  return now.toISOString().slice(0, 10);
-}
