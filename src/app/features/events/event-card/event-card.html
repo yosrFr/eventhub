@@ -1,7 +1,7 @@
 @let e = event();
 
 <article
-  text-amber-appHighlight="var(--color-cream)"
+  appHighlight="var(--color-cream)"
   [appSoldOut]="seatsLeft()"
   class="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow hover:shadow-md"
   [ngClass]="{ 'opacity-60': e.status === 'Annulé' || isPast() }"

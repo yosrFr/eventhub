@@ -9,8 +9,8 @@ import { EventItem } from '@core/models/event.model';
 import { CATEGORY_STYLE } from '../category-style';
 import { fillRate, isPast, seatsLeft } from '@core/utils/event.utils';
 import { StatusBadge } from '@shared/components/status-badge/status-badge';
-import { HighlightDirective } from '@shared/directives/highlight.directive';
 import { SoldOutDirective } from '@shared/directives/sold-out.directive';
+import { HighlightDirective } from '@shared/directives/highlight.directive';
 import { CountdownPipe } from '@shared/pipes/countdown.pipe';
 import { TruncatePipe } from '@shared/pipes/truncate.pipe';
 
@@ -35,6 +35,7 @@ import { TruncatePipe } from '@shared/pipes/truncate.pipe';
     SoldOutDirective,
     CountdownPipe,
     TruncatePipe,
+    HighlightDirective,
   ],
   templateUrl: './event-card.html',
 })
